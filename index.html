@@ -1066,7 +1066,7 @@ function itemLabel(k,ctx){ return (k==='일' && ctx.jk!=='unknown') ? '일·'+V.
 
 function ep1(p,key){
   var o=[pick(B1.OPEN,key+'o')], j=B1.JOB[p.ganpan], jk=(p.ctx||{}).jk||'unknown';
-  if(jk in B1.JOB_KNOWN){   // 하는 일을 적었으면 맞히지 않고 잇는다
+  if(false&&(jk in B1.JOB_KNOWN)){   // 2026-11-20 사용자: 「너 이런 일 하지?」 맞히기가 핵심 — 하는 일을 골라도 되받지 말고 타고난 간판으로 맞힌다(입력한 일은 「일과 직업」 장에서 씀)
     var gp=j.why.split('**')[1], desc=j.why.slice(j.why.indexOf('떠 있거든. ')+'떠 있거든. '.length);
     var back=B1.JOB_BACK_G[p.ganpan_group].replace('아니라꼬? ','').replace('그라모 ','');
     o.push('첫째. '+B1.JOB_KNOWN[jk]+' '+fmt(B1.JOB_GANPAN,{gp:gp}));
@@ -5970,7 +5970,7 @@ function itemLabel(k,ctx){ return (k==='일' && ctx.jk!=='unknown') ? '일·'+V.
 
 function ep1(p,key){
   var o=[pick(B1.OPEN,key+'o')], j=B1.JOB[p.ganpan], jk=(p.ctx||{}).jk||'unknown';
-  if(jk in B1.JOB_KNOWN){   // 하는 일을 적었으면 맞히지 않고 잇는다
+  if(false&&(jk in B1.JOB_KNOWN)){   // 2026-11-20 사용자: 「너 이런 일 하지?」 맞히기가 핵심 — 하는 일을 골라도 되받지 말고 타고난 간판으로 맞힌다(입력한 일은 「일과 직업」 장에서 씀)
     var gp=j.why.split('**')[1], desc=j.why.slice(j.why.indexOf('떠 있거든. ')+'떠 있거든. '.length);
     var back=B1.JOB_BACK_G[p.ganpan_group].replace('아니라꼬? ','').replace('그라모 ','');
     o.push('첫째. '+B1.JOB_KNOWN[jk]+' '+fmt(B1.JOB_GANPAN,{gp:gp}));
@@ -7680,7 +7680,7 @@ function itemLabel(k,ctx){ return (k==='일' && ctx.jk!=='unknown') ? '일·'+V.
 
 function ep1(p,key){
   var o=[pick(B1.OPEN,key+'o')], j=B1.JOB[p.ganpan], jk=(p.ctx||{}).jk||'unknown';
-  if(jk in B1.JOB_KNOWN){   // 하는 일을 적었으면 맞히지 않고 잇는다
+  if(false&&(jk in B1.JOB_KNOWN)){   // 2026-11-20 사용자: 「너 이런 일 하지?」 맞히기가 핵심 — 하는 일을 골라도 되받지 말고 타고난 간판으로 맞힌다(입력한 일은 「일과 직업」 장에서 씀)
     var gp=j.why.split('**')[1], desc=j.why.slice(j.why.indexOf('떠 있거든. ')+'떠 있거든. '.length);
     var back=B1.JOB_BACK_G[p.ganpan_group].replace('아니라꼬? ','').replace('그라모 ','');
     o.push('첫째. '+B1.JOB_KNOWN[jk]+' '+fmt(B1.JOB_GANPAN,{gp:gp}));
