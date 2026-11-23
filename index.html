@@ -4597,7 +4597,7 @@ function relTxt(F,long){
   var k=F.br, has=function(t){return k.some(function(z){return z.indexOf(t)===0;});};
   if(F.same) return {tag:'같은 날',lead:'두 사람은 태어난 날의 두 글자가 똑같습니다',why:'같은 사람끼리는 처음엔 말하지 않아도 통해 편합니다. 대신 서로의 약한 곳을 너무 잘 알아, 싸울 때 정확히 아픈 곳을 건드립니다. 같은 것이 둘이면 서로 채워 줄 것이 적다는 뜻이기도 합니다',todo:'다툴 때 「그건 너도 그렇잖아」는 꺼내지 마세요. 각자 잘하는 일을 나눠 맡으면 같은 점이 힘이 됩니다'};
   if(has('육합')) return long?{tag:'딱 붙는 자리',lead:'두 사람의 생활 자리가 짝처럼 딱 붙습니다',why:'붙는 사이는 금방 가까워지고 같이 살기 편합니다. 다만 서로 맞춰 주느라 각자 원래 하던 역할과 자기 색을 잊기 쉽습니다. 이 자리가 붙는 해에 결혼을 많이 하는데, 좋은 모습만 보여 주다 나중에 「내가 뭐에 씌었나」 하기도 합니다',todo:'결혼 전에 서로의 안 좋은 모습(화났을 때, 돈 쓸 때, 아플 때)을 일부러 한 번씩 겪어 보세요. 결혼 뒤에도 각자의 일과 친구는 지켜 주세요'}:{tag:'빨리 붙는 사이',lead:'만나자마자 빨리 가까워지는 사이입니다',why:'두 사람의 생활 자리가 짝처럼 붙어 있어, 처음부터 편하고 금방 친해집니다. 빨리 붙는 만큼 빨리 식는지도 지켜봐야 합니다',todo:'처음 석 달의 뜨거움만 믿지 말고, 계절이 한 번 바뀔 때까지 천천히 확인하세요'};
-  if(F.sam) return {tag:'한 팀',lead:'두 사람이 같은 목표를 보고 한 팀으로 뭉치는 사이입니다',why:'생활 자리의 두 글자가 같은 방향으로 묶이는 관계라, 함께 무언가를 이뤄 갈 때 가장 좋습니다'+(long?'. 집·일·아이처럼 같이 키울 것이 있을 때 사이가 더 단단해집니다':''),todo:long?'둘이 함께 이룰 목표(집, 저축, 가게, 여행)를 하나 정해 두세요':'같이 하는 취미나 목표를 하나 만들어 보세요'};
+  if(F.sam) return {tag:'한 팀',lead:'두 사람이 같은 목표를 보고 한 팀으로 뭉치는 사이입니다',why:'생활 자리의 두 글자가 같은 방향으로 묶이는 관계라, 함께 무언가를 이뤄 갈 때 가장 좋습니다'+(long?'. 집·일·저축처럼 같이 키울 목표가 있을 때 사이가 더 단단해집니다':''),todo:long?'둘이 함께 이룰 목표(집, 저축, 가게, 여행)를 하나 정해 두세요':'같이 하는 취미나 목표를 하나 만들어 보세요'};
   if(has('충')) return {tag:'정반대',lead:long?'두 사람은 생활 방식이 정반대인 사이입니다':'두 사람은 정반대라 부딪치지만 그만큼 끌리는 사이입니다',why:'생활 자리의 두 글자가 정면으로 마주 봅니다. 부딪치는 일이 잦지만, 그 부딪침은 서로를 바꾸는 힘이기도 합니다. 정반대라서 나쁜 궁합이라고 보지 않습니다'+(long?'. 한집에 살면 생활 리듬·정리 습관·쉬는 방식에서 다툼이 나기 쉽습니다':''),todo:long?'같이 사는 규칙(집안일, 돈, 쉬는 시간)을 말로 정해 두고, 각자 혼자 있는 공간을 하나씩 두세요':'싸운 날에는 바로 결론 내지 말고 하루 지나 다시 이야기하세요'};
   if(has('형')||has('자형')) return {tag:'서로 다잡는 사이',lead:'두 사람은 서로를 다잡고 고쳐 주려는 사이입니다',why:'생활 자리의 두 글자가 서로를 다그치는 관계라, 잔소리와 신경전이 생기기 쉽습니다. 잘 쓰면 서로를 성장시키는 사이입니다',todo:'고쳐 주고 싶은 것이 있으면 한 번에 하나만, 부탁하는 말투로 하세요'};
   if(has('원진')||has('귀문')) return {tag:'예민한 사이',lead:'이유 없이 서운함이 쌓이기 쉬운 사이입니다',why:'생활 자리의 두 글자가 서로 예민하게 만드는 관계입니다. 다만 이것만으로 궁합이 나쁘다고 보지는 않습니다. 작은 서운함을 바로 말하면 커지지 않습니다',todo:'서운한 일은 그날 안에 짧게 말하세요. 쌓아 두면 크게 터집니다'};
@@ -4626,8 +4626,10 @@ function yearsTxt(A,B,mode){
     if(p.a.shake||p.b.shake) shake.push(y+'년('+(p.a.shake&&p.b.shake?'둘 다':(p.a.shake?'내 쪽':'상대 쪽'))+')'); });
   var L=[];
   L.push(both.length?'두 사람에게 함께 인연 기운이 드는 해는 '+both.map(function(y){return y+'년';}).join(', ')+'입니다. '+(mode==='marry'?'결혼 날짜를 잡거나 함께 살 집을 정하기 좋은 해입니다':'관계를 시작하거나 한 단계 깊어지기 좋은 해입니다'):'앞으로 10년 안에 두 사람에게 똑같이 인연 기운이 드는 해는 뚜렷하지 않습니다. 이럴 때는 한 사람의 좋은 해에 맞춰 정하면 됩니다');
-  if(one.length) L.push('한 사람에게만 인연 기운이 강한 해: '+one.slice(0,5).join(', ')+'. 그해에는 인연 기운을 받은 사람 쪽이 마음이 먼저 움직입니다. 고백·프러포즈·만남 제안은 그 사람이 먼저 하는 편이 자연스럽고, 다른 한 사람은 서두르지 말고 대답할 시간을 가지세요');
-  if(shake.length) L.push('생활 자리가 흔들리는 해: '+shake.slice(0,5).join(', ')+'. 이사·직장·거리 문제로 관계가 흔들리기 쉬우니 '+(mode==='marry'?'이 해에 큰 결정(결혼식·이사·큰 대출)을 몰아서 하지 마세요':'이 해에는 이사·이직·장거리처럼 만나기 어려워지는 일이 생기기 쉬우니, 오해가 생기면 그날 안에 전화로 풀어 두세요'));
+  if(one.length) L.push('한 사람에게만 인연 기운이 강한 해: '+one.slice(0,5).join(', ')+'. 그해에는 그 사람 쪽 마음이 더 바쁠 수 있습니다. 앞서가는 쪽이 서두르지 말고, 서로 원하는 속도를 먼저 물어보세요');
+  if(shake.length) L.push('생활 자리가 흔들리는 해: '+shake.slice(0,5).join(', ')+'. 이사·직장·거리 같은 바깥 변화가 관계를 시험하기 쉬운 해입니다. '+(mode==='marry'?'이 해에 결혼식·이사·큰 대출을 몰아서 하지 말고, 하나씩 나눠 정하세요':'만나기 어려워지면 오해가 생긴 날 안에 전화로 풀어 두세요'));
+  var both2=both.filter(function(y){ return shake.some(function(z){ return z.indexOf(y+'년')===0; }); });
+  if(both2.length) L.push(both2.map(function(y){return y+'년';}).join('·')+'은 두 사람이 가까워지는 흐름과 생활이 흔들리는 흐름이 함께 옵니다. 마음은 가까워져도 이사·일정 같은 바깥 일로 부딪칠 수 있으니, 큰 약속은 생활이 정리된 뒤로 잡으세요');
   if(mode==='marry'&&A.yrs.concat(B.yrs).some(function(q){return q.stick;})) L.push('생활 자리가 딱 붙는 해에는 결혼을 서두르고 싶어집니다. 그 마음은 진짜지만, 서로의 안 좋은 모습까지 본 뒤에 정하세요');
   return {both:both,paras:L.map(dot)}; }
 
@@ -4644,13 +4646,14 @@ function yearBr(c){ var p=c.c1.pillars.filter(function(x){return x.gung==='년';
 function grpW(c,g){ var o=0; c.c4.groups.forEach(function(x){ if(x.g===g) o=x.w; }); return o; }
 var ANIMAL={'子':'쥐','丑':'소','寅':'호랑이','卯':'토끼','辰':'용','巳':'뱀','午':'말','未':'양','申':'원숭이','酉':'닭','戌':'개','亥':'돼지'};
 var BRTXT={'육합':'짝처럼 딱 붙는 띠','삼합':'같은 방향을 보는 띠','none':'서로 무난한 띠','같은 글자 겹침':'같은 띠','파':'작은 금이 가기 쉬운 띠','파(보스)':'작은 금이 가기 쉬운 띠','해':'은근히 어긋나기 쉬운 띠','원진':'괜히 서운해지기 쉬운 띠','귀문':'서로 예민해지기 쉬운 띠','자형':'같은 띠라 서로 볶기 쉬운 띠','형':'서로 다잡으려는 띠','형(子卯)':'서로 다잡으려는 띠','충':'정반대 성향의 띠'};
-function build(inA,inB,mode){
+function build(inA,inB,mode,situ){
   var A=read(inA), B=read(inB), F=facts(A,B), a=A.c, b=B.c, R=relTxt(F,mode==='marry'), S=stemTxt(F), Y=yearsTxt(A,B,mode), items=[];
   var head='나 '+a.me+(F.ja||'')+' · 상대 '+b.me+(F.jb||'');
   var good=[], care=[];
   if(F.stemHap) good.push('마음이 먼저 끌리는 사이');
   if(F.aDraw||F.bDraw) good.push((F.aDraw&&F.bDraw)?'서로 편안함에 끌림':(F.aDraw?'내가 상대에게 편안함을 느낌':'상대가 나에게 편안함을 느낌'));
-  if(F.aNeed.length||F.bNeed.length||F.aGap.length||F.bGap.length) good.push('서로 모자란 기운을 채워 줌');
+  var mutual0=(F.aNeed.length||F.aGap.length)&&(F.bNeed.length||F.bGap.length);
+  if(mutual0) good.push('서로 모자란 기운을 채워 줌'); else if(F.aNeed.length||F.bNeed.length||F.aGap.length||F.bGap.length) good.push((F.aNeed.length||F.aGap.length)?'상대가 내게 모자란 기운을 채워 줌':'내가 상대에게 모자란 기운을 채워 줌');
   if(F.sam||F.br.some(function(k){return k==='육합';})) good.push(R.tag==='한 팀'?'같은 목표로 뭉치는 사이':'생활 자리가 잘 붙음');
   if(F.aSlow!==F.bSlow) good.push('한 사람이 녹이고 한 사람이 지켜 주는 속도');
   if(F.same) care.push('너무 닮아 서로 채워 줄 것이 적음');
@@ -4666,9 +4669,9 @@ function build(inA,inB,mode){
   if(mode==='love'){
     var dp=[];
     dp.push(F.aDraw?'나는 상대에게서 「내가 다룰 수 있겠다」는 편안함을 느껴 끌립니다.':'나는 상대에게 첫눈에 반하기보다, 겪어 보며 천천히 끌리는 쪽입니다.');
-    dp.push(F.bDraw?'상대는 나에게서 편안함을 느껴 끌립니다.':'상대는 나를 첫눈보다 시간을 두고 알아 가며 좋아하는 쪽입니다.');
+    dp.push(F.bDraw?'상대 쪽에서도 나에게 편안함을 느끼기 쉬운 짝입니다.':'상대 쪽 끌림은 이 풀이로 크게 드러나지 않습니다. 다가가는 속도가 서로 다를 수 있으니, 상대가 편한 만남 빈도를 직접 물어보세요.');
     if(F.aCharm) dp.push('상대는 나에게 유난히 매력적으로 보입니다. 끌림이 큰 만큼 상대의 단점을 늦게 봅니다.');
-    if(F.bCharm) dp.push('나는 상대에게 유난히 매력적으로 보입니다. 상대가 먼저 다가오기 쉽습니다.');
+    if(F.bCharm) dp.push('나는 상대 눈에 띄기 쉬운 짝입니다. 다만 실제 마음은 상대에게 물어봐야 압니다.');
     if(F.stemHap) dp.push('나를 뜻하는 글자끼리 짝을 이루어, 다투고 헤어져도 다시 생각나는 사이입니다.');
     items.push({id:'q-draw',title:'끌림 — 누가 누구에게 끌리나',src:'원탑 [72][83] · 정동찬 정278',judge:'나→상대 끌림 '+F.aDraw+' · 상대→나 '+F.bDraw+' · 매력 '+F.aCharm+'/'+F.bCharm,
       read:blk(F.aDraw&&F.bDraw?'두 사람은 서로에게 편안함을 느껴 끌립니다':(F.aDraw||F.bDraw?'한쪽이 조금 더 끌리는 사이입니다':'첫눈에 불꽃이 튀기보다 알아 갈수록 좋아지는 사이입니다'),'사람은 「내가 다룰 수 있겠다」 싶은 기운을 가진 사람에게 편안함을 느끼고 끌립니다',(F.aDraw||F.bDraw)?'끌림이 약한 쪽이 서운해하지 않게, 더 끌린 쪽이 속도를 조금 늦추세요':'같이 배우는 취미, 짧은 여행처럼 둘이 처음 겪는 일을 한 달에 한 번은 만드세요. 같이 쌓은 일이 많아질수록 끌림이 커지는 사이입니다'),paras:dp});
@@ -4700,14 +4703,14 @@ function build(inA,inB,mode){
     items.push({id:'q-lead',title:'누가 이끌고 누가 맞추나',src:'원탑 [101] · 노쌤 노98',judge:'일간 '+a.me+'('+a.c4.level+')·'+b.me+'('+b.c4.level+') '+F.stem,
       read:blk(S.lead,S.why+'. 나는 '+strongTxt(a)+', 상대는 '+strongTxt(b)+'입니다',(a.c4.level==='신강'&&b.c4.level==='신강')?'둘 다 힘이 세서 부딪치면 크게 부딪칩니다. 집안일·돈·아이 문제처럼 맡을 영역을 나눠, 서로의 영역에는 끼어들지 마세요':((a.c4.level==='신약'&&b.c4.level==='신약')?'둘 다 기댈 곳을 찾는 쪽이라 힘든 일이 오면 같이 흔들립니다. 믿을 만한 어른이나 전문가를 곁에 두세요':'힘이 센 쪽이 결정을 다 하지 말고, 약한 쪽에게 물어보는 습관을 들이세요'))});
     var hA=helpOfSeat(A), hB=helpOfSeat(B), rA=readyOf(A), rB=readyOf(B), lp=[];
-    lp.push('나: '+(hA===null?'배우자 자리를 읽기 어렵습니다':(hA?'배우자 자리가 나를 돕는 쪽이라, 배우자 덕을 보는 편입니다':'배우자 자리가 나를 볶는 쪽이라, 배우자에게 기대기보다 내가 참고 맞추는 일이 많습니다'))+'. '+(rA?'배우자의 일과 몸을 먼저 챙겨 주는 힘도 있어, 상대가 힘들 때 기댈 곳이 됩니다':'마음은 있는데 챙김이 서툴러 보일 수 있으니 말과 행동으로 먼저 표현하세요')+'.');
-    lp.push('상대: '+(hB===null?'배우자 자리를 읽기 어렵습니다':(hB?'배우자 자리가 상대를 돕는 쪽이라, 배우자 덕을 보는 편입니다':'배우자 자리가 상대를 볶는 쪽이라, 상대가 참고 맞추는 일이 많습니다'))+'. '+(rB?'배우자의 일과 몸을 먼저 챙겨 주는 힘도 있어, 상대가 힘들 때 기댈 곳이 됩니다':'마음에 비해 표현이 서툴 수 있습니다')+'.');
+    lp.push('나: '+(hA===null?'배우자 자리를 읽기 어렵습니다':(hA?'배우자 자리가 나를 돕는 쪽이라, 배우자 덕을 보는 편입니다':'배우자 자리가 나를 볶는 쪽이라, 기대기보다 내가 참고 맞추는 쪽으로 쏠리기 쉽습니다'))+'. '+(rA?'배우자의 일과 몸을 먼저 챙겨 주는 힘도 있어, 상대가 힘들 때 기댈 곳이 됩니다':'마음은 있는데 챙김이 서툴러 보일 수 있으니 말과 행동으로 먼저 표현하세요')+'.');
+    lp.push('상대: '+(hB===null?'배우자 자리를 읽기 어렵습니다':(hB?'배우자 자리가 상대를 돕는 쪽이라, 배우자 덕을 보는 편입니다':'배우자 자리가 상대를 볶는 쪽이라, 상대가 참고 맞추는 쪽으로 쏠리기 쉽습니다'))+'. '+(rB?'배우자의 일과 몸을 먼저 챙겨 주는 힘도 있어, 상대가 힘들 때 기댈 곳이 됩니다':'마음에 비해 표현이 서툴 수 있습니다')+'.');
     items.push({id:'q-luck',title:'각자의 배우자 복과 챙기는 힘',src:'노쌤 노372 · 원탑 [40][109]',judge:'일지 돕나 '+hA+'/'+hB+' · 짝을 살릴 준비 '+rA+'/'+rB,
-      read:blk(hA&&!hB?'두 사람 중 내가 덕을 더 보고, 상대가 더 맞춰 주는 쪽입니다':(!hA&&hB?'두 사람 중 상대가 덕을 더 보고, 내가 더 맞춰 주는 쪽입니다':(hA&&hB?'두 사람 모두 배우자 덕을 보는 쪽입니다':'두 사람 모두 배우자에게 기대기보다 각자 참고 맞추는 쪽입니다')),'배우자 복은 배우자 자리에 무엇이 있느냐가 아니라, 그 자리가 나를 돕느냐로 봅니다. 대체로 부부는 한 사람이 덕을 보고 한 사람이 맞춰 줍니다',(hA===hB)?(hA?'서로 덕을 보는 만큼 서로 고맙다는 말을 아끼지 마세요':'둘 다 참는 쪽이라 속으로 쌓아 두기 쉽습니다. 한 달에 한 번은 서운했던 것을 털어놓는 날을 만드세요'):'더 맞춰 주는 쪽이 지치지 않게, 덕을 보는 쪽이 먼저 고마움을 말하세요'),paras:lp});
+      read:blk((hA===null||hB===null)?'한쪽 배우자 자리는 태어난 시 등 정보가 부족해 읽기 어렵습니다':hA&&!hB?'두 사람 중 내가 덕을 더 보고, 상대가 더 맞춰 주는 쪽입니다':(!hA&&hB?'두 사람 중 상대가 덕을 더 보고, 내가 더 맞춰 주는 쪽입니다':(hA&&hB?'두 사람 모두 배우자 덕을 보는 쪽입니다':'두 사람 모두 배우자에게 기대기보다 각자 참고 맞추는 쪽입니다')),'배우자 복은 배우자 자리에 무엇이 있느냐가 아니라, 그 자리가 나를 돕느냐로 봅니다. 대체로 부부는 한 사람이 덕을 보고 한 사람이 맞춰 줍니다',(hA===hB)?(hA?'서로 덕을 보는 만큼 서로 고맙다는 말을 아끼지 마세요':'둘 다 참는 쪽이라 속으로 쌓아 두기 쉽습니다. 한 달에 한 번은 서운했던 것을 털어놓는 날을 만드세요'):'더 맞춰 주는 쪽이 지치지 않게, 덕을 보는 쪽이 먼저 고마움을 말하세요'),paras:lp});
     items.push({id:'q-years',title:'결혼하기 좋은 해와 조심할 해',src:'원탑 [49][79] · 노쌤 노372',judge:'둘 다 2점 이상: '+(Y.both.join(',')||'없음'),paras:Y.paras});
     var kp=[];
     kp.push(F.aDry!==F.bDry?'혼자 있고 싶은 사람과 붙어 있고 싶은 사람이 만났습니다. 「따로 또 같이」의 규칙(혼자 쉬는 날, 같이 보내는 날)을 정하면 서로 편해집니다.':(F.aDry?'둘 다 혼자 시간이 필요한 부부입니다. 편하지만 대화가 줄면 남처럼 지내기 쉬우니, 하루 10분 대화 시간을 지키세요.':'둘 다 함께 있고 싶은 부부입니다. 정이 깊은 대신 서운함도 깊으니, 서운한 일은 그날 말로 푸세요.'));
-    kp.push(F.aSlow!==F.bSlow?'화가 빨리 올라오는 사람과 늦게 풀리는 사람입니다. 다툰 뒤 늦게 풀리는 쪽을 기다려 주세요.':'두 사람의 감정 속도가 비슷해, 다툼도 화해도 비슷한 때에 옵니다.');
+    kp.push(F.aSlow!==F.bSlow?'마음을 빨리 여는 사람과 천천히 여는 사람입니다. 다툰 뒤에도 다시 이야기할 준비가 되는 때가 다르니, 「언제 다시 얘기할까」를 먼저 정하세요.':'두 사람이 마음을 여는 속도가 비슷해, 가까워질 때도 멀어질 때도 비슷한 때에 옵니다.');
     kp.push('궁합이 좋다는 것은 안 싸우는 것이 아니라, 문제가 생겨도 함께 풀면서 더 단단해진다는 뜻입니다. 한 사람의 운이 바닥일 때 다른 사람이 받쳐 주면 그 고비는 넘어갑니다.');
     items.push({id:'q-keep',title:'오래 가는 부부가 되려면',src:'노쌤 노8·9·372 · 정동찬 정80·89',judge:'속도 '+F.aSlow+'/'+F.bSlow+' · 거리 '+F.aDry+'/'+F.bDry,paras:kp});
   }
@@ -4719,14 +4722,14 @@ function build(inA,inB,mode){
   var pa=phase(a), pb=phase(b), PH={up:'오르는 때',mid:'고르게 가는 때',down:'쉬어 가는 때'};
   if(mode==='marry'){
     var ja=grpW(a,'재성'), jb=grpW(b,'재성'), ba=grpW(a,'비겁'), bb=grpW(b,'비겁'), mp=[];
-    mp.push(Math.abs(ja-jb)<0.6?'돈 감각은 두 사람이 비슷합니다. 큰돈은 함께 정하고, 생활비는 한 사람이 맡는 식으로 나누세요.':(ja>jb?'돈을 셈하고 불리는 감각은 내가 더 큽니다. 살림 계산과 큰 지출 결정은 내가 맡는 편이 편합니다.':'돈을 셈하고 불리는 감각은 상대가 더 큽니다. 살림 계산과 큰 지출 결정은 상대에게 맡기는 편이 편합니다.'));
+    mp.push(Math.abs(ja-jb)<0.6?'돈 감각은 두 사람이 비슷합니다. 큰돈은 함께 정하고, 생활비는 한 사람이 맡는 식으로 나누세요.':(ja>jb?'돈을 셈하고 불리는 감각은 내가 더 큽니다. 살림 계산은 내가 먼저 맡아 보되, 큰 지출 기준(예: 일정 금액이 넘으면 함께 정함)과 각자 비상금은 둘이 같이 정하세요.':'돈을 셈하고 불리는 감각은 상대가 더 큽니다. 살림 계산은 상대가 먼저 맡아 보되, 큰 지출 기준(예: 일정 금액이 넘으면 함께 정함)과 각자 비상금은 둘이 같이 정하세요.'));
     if(ba>=2.5) mp.push('나는 사람 만나고 함께 나누는 데 돈이 잘 나가는 편입니다. 한 달 쓸 돈의 한도를 미리 정해 두세요.');
     if(bb>=2.5) mp.push('상대는 사람 만나고 함께 나누는 데 돈이 잘 나가는 편입니다. 잔소리보다 한도를 함께 정하는 쪽이 낫습니다.');
     if(ja<0.4&&jb<0.4) mp.push('두 사람 다 돈 계산에 큰 관심이 없는 편입니다. 자동이체·저축 통장처럼 저절로 모이는 장치를 만들어 두세요.');
     items.splice(items.length-1,0,{id:'q-money',title:'돈 관리는 누가 — 재물 궁합',src:'원탑 [7][109] · 앱 공통 항목(재물 궁합)',judge:'재성 '+ja+'/'+jb+' · 비겁 '+ba+'/'+bb,
-      read:blk(Math.abs(ja-jb)<0.6?'두 사람의 돈 감각이 비슷합니다':(ja>jb?'돈 관리는 내가 맡는 편이 맞습니다':'돈 관리는 상대가 맡는 편이 맞습니다'),'팔자에서 돈을 다루는 기운과, 사람에게 쓰는 기운의 크기를 비교했습니다',''),paras:mp});
+      read:blk(Math.abs(ja-jb)<0.6?'두 사람의 돈 감각이 비슷합니다':(ja>jb?'돈을 셈하는 감각은 내가 더 꼼꼼한 편입니다':'돈을 셈하는 감각은 상대가 더 꼼꼼한 편입니다'),'팔자에서 돈을 다루는 기운과, 사람에게 쓰는 기운의 크기를 비교했습니다',''),paras:mp});
     items.splice(items.length-1,0,{id:'q-phase',title:'지금 10년, 두 사람의 흐름',src:'Sean Chan 4단계(운의 동기화) · 노쌤 노372',judge:'현재 대운 단계 '+pa+'/'+pb,
-      read:blk('지금 10년은 나는 '+PH[pa]+', 상대는 '+PH[pb]+'입니다',pa===pb?'두 사람의 흐름이 같은 쪽으로 가고 있어 같은 속도로 계획을 세우기 좋습니다':'두 사람의 흐름이 달라, 한 사람이 바쁠 때 다른 사람은 쉬어 가는 시기입니다. 오래 사는 부부는 한쪽이 바닥일 때 다른 쪽이 받쳐 줍니다',(pa==='down'&&pb==='down')?'둘 다 쉬어 가는 때라 큰 투자·큰 이사는 미루고 서로 기운을 채우세요':(pa!==pb?'오르는 쪽이 앞에서 끌고, 쉬어 가는 쪽은 집과 몸을 챙기는 역할로 나누세요':'둘 다 오르는 때라 이 10년 안에 집·저축 목표·이사 같은 큰 계획을 같이 세우고 실행하세요'))});
+      read:blk('지금 10년은 나는 '+PH[pa]+', 상대는 '+PH[pb]+'입니다',pa===pb?'두 사람의 흐름이 같은 쪽으로 가고 있어 같은 속도로 계획을 세우기 좋습니다':'두 사람의 흐름이 달라, 한 사람이 바쁠 때 다른 사람은 쉬어 가는 시기입니다. 오래 사는 부부는 한쪽이 바닥일 때 다른 쪽이 받쳐 줍니다',(pa==='down'&&pb==='down')?'둘 다 쉬어 가는 때라 큰 투자·큰 이사는 미루고 서로 기운을 채우세요':(pa!==pb?'오르는 쪽이 앞에서 끌고, 쉬어 가는 쪽은 집과 몸을 챙기는 역할로 나누세요':(pa==='up'?'둘 다 오르는 때라 이 10년 안에 집·저축 목표 같은 큰 계획을 같이 세워 보세요. 실행 시기는 두 사람의 형편으로 정하세요':'둘 다 고르게 가는 때라 큰 판을 벌이기보다 지금 하던 것을 같이 다지는 쪽이 맞습니다')))});
   }
   // 서로에게 어떤 사람인가 (상대 일간이 나에게 무엇인가)
   var tAB=tenOf(a.me,b.me), tBA=tenOf(b.me,a.me);
@@ -4738,9 +4741,10 @@ function build(inA,inB,mode){
   var YRS=Y.both.length>=2?1:(Y.both.length===1?0.8:0.5);
   var SYNC=pa===pb?(pa==='down'?0.55:1):((pa==='down'||pb==='down')?0.62:0.8);
   var STAR=(F.aStarIn&&F.bStarIn)?1:((F.aStarIn||F.bStarIn)?0.75:0.45);
-  var W=mode==='marry'?[['생활 자리(배우자 자리)',25,DB.v],['서로 채워 줌',25,FILL],['마음의 결',15,ST],['10년 흐름 맞춤',15,SYNC],['서로 바라던 배우자감',10,STAR],['띠',10,YB.v]]
-                      :[['끌림과 마음의 결',25,ST],['생활 자리',20,DB.v],['속도와 연락 온도',20,PACE],['서로 채워 줌',15,FILL],['함께 인연이 드는 해',10,YRS],['띠',10,YB.v]];
-  var parts=W.map(function(w){ return {name:w[0],max:w[1],got:Math.round(w[1]*w[2])}; }), total=parts.reduce(function(t,x){return t+x.got;},0);
+  var W=mode==='marry'?[['생활 자리(배우자 자리)',25,DB.v],['서로 채워 줌',25,FILL],['마음의 결',15,ST],['10년 흐름 맞춤',15,SYNC],['서로 바라던 배우자감',10,STAR]]
+                      :[['끌림과 마음의 결',25,ST],['생활 자리',20,DB.v],['속도와 연락 온도',20,PACE],['서로 채워 줌',15,FILL],['함께 인연이 드는 해',10,YRS]];
+  W=W.map(function(w){ return [w[0],Math.round(w[1]*100/90),w[2]]; });
+  var parts=W.map(function(w){ return {name:w[0],max:w[1],got:Math.round(w[1]*w[2])}; }), total=parts.reduce(function(t,x){return t+x.got;},0); total=Math.min(100,total);
   // 점수가 낮은 항목마다 「맞춰 가려면 이렇게」 — 두 사람이 실제로 할 일
   var lack=ELS.filter(function(e){ return pct(a,e)<8&&pct(b,e)<8; }).map(function(e){ return ELK[e]; });
   var TIP={
@@ -4749,16 +4753,62 @@ function build(inA,inB,mode){
     '마음의 결':'생각하는 방식이 달라 말이 엇갈리기 쉽습니다. 서운한 일은 그날 안에 「나는 ~해서 서운했다」로 말하고, 다툰 뒤 중요한 결정은 하루 지나서 다시 이야기하세요.',
     '10년 흐름 맞춤':'지금 두 사람의 운 흐름이 엇갈립니다. 한 사람이 바쁠 때 다른 사람이 집과 몸을 챙기는 식으로 역할을 나누고, 집·투자 같은 큰 결정은 둘 다 여유가 생길 때로 미루세요.',
     '서로 바라던 배우자감':'두 사람이 팔자에서 바라는 배우자 모습과 서로가 조금 다릅니다. 상대에게 바라는 것 세 가지와 내가 해 줄 수 있는 것 세 가지를 서로 적어 바꿔 보세요.',
-    '띠':'띠는 겉으로 보는 궁합이라 참고만 하세요. 집안 어른끼리 첫인상이 어긋날 수 있으니, 양가 인사 자리는 짧고 편하게 잡으세요.',
     '속도와 연락 온도':'연락하고 만나는 속도가 둘 다 한쪽으로 치우쳐 있습니다. 하루 몇 번 연락할지, 일주일에 몇 번 만날지를 둘이 편한 기준으로 정하고, 새 계획은 한 사람이 맡아 끌고 가세요.',
     '함께 인연이 드는 해':'두 사람에게 같이 좋은 해가 적습니다. '+(Y.both.length?'고백·상견례·동거 같은 큰 결정은 '+Y.both.join('·')+'년에 맞추세요.':'큰 결정은 서두르지 말고, 서로를 충분히 겪어 본 뒤에 하세요.')};
   parts.forEach(function(x){ var k=Object.keys(TIP).filter(function(t){ return x.name.indexOf(t)>=0; })[0]; if(x.got/x.max<0.8&&k) x.tip=TIP[k]; });
   var band=total>=BANDS[mode][0]?'아주 잘 맞는 두 사람':(total>=BANDS[mode][1]?'잘 맞는 두 사람':(total>=BANDS[mode][2]?'맞춰 갈수록 좋아지는 두 사람':'서로 많이 달라 배울 것이 많은 두 사람'));
   function side(c,inp,who){ return {who:who,pillars:c.c1.pillars,els:ELS.map(function(e){ var shown=c.c1.pillars.some(function(p){ return !p.unknown&&(GEL[p.stem]===e||GEL[p.branch]===e); }); return {el:ELK[e],pct:Math.round(pct(c,e)),hidden:!shown&&Math.round(pct(c,e))>0}; }),info:inp.y+'년 '+inp.m+'월 '+inp.d+'일'+(inp.timeUnknown?' (시 모름)':' '+inp.hh+'시')}; }
-  var ORD=mode==='marry'?['q-sum','q-home','q-fill','q-lead','q-luck','q-money','q-years','q-phase','q-tti','q-keep']:['q-sum','q-draw','q-pace','q-way','q-clash','q-years','q-tti'];
+
+  // ── 2026-11-23 궁합 개선(Claude·Codex 통합 분석): 한눈에=점수와 같은 사실, 싸울 때 우리는, 2027년 두 사람, 처지 맞춤 ──
+  var low=parts.filter(function(x){ return x.got/x.max<0.8; }).sort(function(x,y){ return x.got/x.max-y.got/y.max; });
+  var ASK={'생활 자리':'집안일과 쉬는 시간, 각자 어떻게 하고 싶어?','서로 채워 줌':'서로 잘하는 걸 하나씩 맡아 볼까?','끌림과 마음의 결':'서운할 때 어떻게 말해 주면 좋겠어?','마음의 결':'서운할 때 어떻게 말해 주면 좋겠어?','속도와 연락 온도':'하루 중 언제 연락하면 서로 편할까?','10년 흐름 맞춤':'요즘 각자 가장 바쁘고 힘든 게 뭐야?','서로 바라던 배우자감':'같이 살면 꼭 지키고 싶은 것 세 가지는 뭐야?','함께 인연이 드는 해':'우리 다음 1년 계획 하나 같이 정해 볼까?'};
+  var sumIt=items.filter(function(x){return x.id==='q-sum';})[0];
+  if(sumIt){ var careTxt=sumIt.paras[1];
+    if(/큰 걸림돌은 두드러지지 않음/.test(careTxt)&&low.length) sumIt.paras[1]='맞춰 갈 점: '+low.slice(0,2).map(function(x){return x.name;}).join(', ')+' (아래 점수 항목에 할 일이 있습니다).';
+    var askK=low.length?Object.keys(ASK).filter(function(k){ return low[0].name.indexOf(k)>=0; })[0]:null;
+    sumIt.paras.push('오늘 둘이 나눌 한마디: 「'+(askK?ASK[askK]:'요즘 우리 사이에서 제일 좋은 게 뭐야?')+'」');
+    sumIt.paras.push('점수는 이 풀이의 계산 기준으로 만든 숫자이고, 관계가 잘될 확률은 아닙니다. 실제 마음과 사정은 두 사람의 대화로 확인하세요.'); }
+  // 싸울 때 우리는 — 장면 → 하지 말 말 → 화해 순서 → 둘이 확인할 질문
+  var FT={stemHap:['크게 다퉈도 금방 다시 찾게 되는 대신, 같은 문제를 덮고 넘어가 되풀이하기 쉽습니다.','「됐어, 그만하자」로 덮는 것','화해한 다음 날, 같은 문제를 다시 꺼내 둘이 지킬 규칙 하나로 정리하세요.'],
+    same:['둘 다 쉽게 물러서지 않아, 메뉴나 여행지 같은 작은 결정이 자존심 싸움으로 번지기 쉽습니다.','「너도 똑같잖아」','이번엔 누가 정할 차례인지 번갈아 정하는 규칙을 만들고, 진 쪽이 아니라 먼저 웃는 쪽이 이긴 걸로 하세요.'],
+    aFeedsB:['내가 챙겨 준 만큼 알아주지 않는다고 느낄 때, 쌓인 서운함이 한꺼번에 터지기 쉽습니다.','「내가 너한테 어떻게 했는데」','챙겨 주기 전에 「이거 해 줄까?」 하고 먼저 묻고, 서운함은 쌓아 두지 말고 그 주 안에 말하세요.'],
+    bFeedsA:['상대가 챙겨 주는 걸 내가 당연하게 여길 때, 상대 쪽 서운함이 쌓이기 쉬운 짝입니다.','「그건 네가 좋아서 한 거잖아」','받은 것은 그날 말로 고마움을 표현하고, 한 달에 한 번은 내가 먼저 챙기는 날을 정하세요.'],
+    aLeadsB:['내가 정하고 통보하는 순간, 상대가 말을 줄이며 거리를 두기 쉬운 짝입니다.','「그냥 내 말대로 해」','결정 전에 선택지 두 개를 보여 주고 상대가 고르게 하세요. 결정이 늦어도 그게 빠른 길입니다.'],
+    bLeadsA:['상대가 정하고 내가 따르다 보면, 어느 날 「나는 왜 늘 맞춰야 하나」 하는 답답함이 터지기 쉽습니다.','「알아서 해」로 넘기는 것','작은 일부터 내 의견을 먼저 말하는 연습을 하세요. 싫은 건 그 자리에서 짧게 말하는 쪽이 오래 갑니다.']};
+  var fk=F.stemHap?'stemHap':F.stem, ft=FT[fk]||FT.same, fp=[];
+  fp.push('**어떻게 부딪치나.** '+ft[0]);
+  if(F.aDry!==F.bDry) fp.push('**연락에서.** 한 사람은 혼자 시간이 필요하고 한 사람은 자주 닿고 싶어 하는 짝이라, 연락이 뜸한 날을 「마음이 식었다」로 읽기 쉽습니다.');
+  else if(!F.aDry) fp.push('**연락에서.** 둘 다 자주 닿고 싶어 하는 짝이라, 답이 늦은 날 서운함이 크게 번지기 쉽습니다.');
+  else fp.push('**연락에서.** 둘 다 혼자 시간이 필요한 짝이라, 싸운 뒤 둘 다 연락을 미루다 냉전이 길어지기 쉽습니다.');
+  if(R.tag==='정반대') fp.push('**생활에서.** 잠·정리·쉬는 방식이 정반대라 「왜 저렇게 하지?」가 다툼의 시작이 되기 쉽습니다.');
+  else if(R.tag==='서로 다잡는 사이') fp.push('**생활에서.** 서로 고쳐 주려는 말이 잔소리로 들려 신경전이 되기 쉽습니다.');
+  else if(R.tag==='예민한 사이'||R.tag==='작은 금') fp.push('**생활에서.** 큰일보다 약속 시간·답장 같은 작은 일에서 서운함이 쌓이기 쉽습니다.');
+  fp.push('**이 말은 하지 마세요.** '+ft[1]+'.');
+  fp.push('**화해는 이렇게.** '+ft[2]+(F.aSlow!==F.bSlow?' 마음이 풀리는 속도가 다르니, 「언제 다시 얘기할까」를 먼저 정하세요.':''));
+  fp.push('**둘이 확인할 질문.** 「싸우면 나는 바로 풀고 싶어, 아니면 시간이 필요해?」 「싸울 때 제일 상처가 되는 말이 뭐야?」');
+  items.push({id:'q-fight',title:'싸울 때 우리는',src:'원탑 [99][101] · 정동찬 정80·89 · 노쌤 노8·9',judge:'일간 '+F.stem+(F.stemHap?'(합)':'')+' · 거리 '+F.aDry+'/'+F.bDry+' · 일지 '+R.tag,paras:fp});
+  // 2027년 두 사람 — 두 사람의 그해 흐름과 달마다(달은 근거가 얇아 참고)
+  try{ if(typeof PASTY!=='undefined'&&+inA.now===2027){
+    var LA={y:inA.y,m:inA.m,d:inA.d,hh:inA.hh,mi:inA.mi||0,gender:inA.gender,timeUnknown:!!inA.timeUnknown,now:2027}, LB={y:inB.y,m:inB.m,d:inB.d,hh:inB.hh,mi:inB.mi||0,gender:inB.gender,timeUnknown:!!inB.timeUnknown,now:2027};
+    var vA=PASTY.ver(LA,2027).v.score, vB=PASTY.ver(LB,2027).v.score, GW=function(x){ return x>=0.5?'풀리는 해':x>-0.5?'섞인 해':'버거운 해'; };
+    var mA=PASTY.monthRaw(LA,2027), mB=PASTY.monthRaw(LB,2027), near=[], rough=[];
+    mA.forEach(function(x,i){ var y=mB[i]; if(!y) return; if((x.sc>=0.5&&y.sc>=0.5)||/일지와 합/.test(x.why+y.why)) near.push(x.m); if(/일지 충/.test(x.why+y.why)||(x.sc<=-0.8&&y.sc<=-0.8)) rough.push(x.m); });
+    var yp=['2027년, 나는 '+GW(vA)+', 상대는 '+GW(vB)+'입니다. '+(GW(vA)===GW(vB)?'두 사람의 한 해 흐름이 같은 쪽이라 같은 속도로 계획을 맞추기 좋습니다.':'두 사람의 한 해 흐름이 달라, 한 사람이 바쁘고 힘들 때 다른 사람이 집과 몸을 챙기는 식으로 역할을 나누면 덜 부딪칩니다.')];
+    if(near.length) yp.push('가까워지기 좋은 달: '+near.slice(0,4).join('·')+'월. 둘만의 여행이나 중요한 이야기는 이 달에 잡아 보세요.');
+    if(rough.length) yp.push('말 한마디가 번지기 쉬운 달: '+rough.slice(0,4).join('·')+'월. 이 달에는 큰 결정과 예민한 이야기를 미루세요.');
+    yp.push('달은 해 흐름보다 근거가 얇아 참고로만 보세요.');
+    items.push({id:'q-2027',title:'2027년, 두 사람',src:'판정층 해·달 판정',judge:'2027 '+vA+'/'+vB,paras:yp}); } }catch(e){}
+  // 처지 맞춤
+  var SITU={some:['썸 — 다가가도 될까','다가가는 속도가 다를 수 있는 짝입니다. 확인할 것: 상대가 편한 만남 빈도와 연락 방식. 거절이나 망설임은 그대로 존중하세요.','「다음에 언제 보면 편해?」'],
+    dating:['연애 중 — 덜 싸우려면','위의 「싸울 때 우리는」이 이 관계의 핵심입니다. 확인할 것: 서운할 때 원하는 말, 혼자 쉬는 시간.','「서운할 때 내가 어떻게 해 주면 좋겠어?」'],
+    prep:['결혼 준비 — 같이 살 준비','확인할 것 세 가지: 돈(빚·저축·생활비 나누기), 집안일과 쉬는 방식, 양가와의 거리. 날짜보다 이 셋이 먼저입니다.','「우리 돈은 어떻게 나눠 관리할까?」'],
+    married:['부부 — 반복되는 서운함','오래 함께한 부부일수록 역할이 한쪽으로 쏠려 있기 쉽습니다. 확인할 것: 지금 누가 무엇을 더 감당하고 있는지, 바꾸고 싶은 한 가지.','「요즘 내가 덜어 줬으면 하는 게 있어?」'],
+    reunion:['재회 고민 — 다시 연락할까','이 풀이로 상대 마음이나 재회 여부는 알 수 없습니다. 확인할 것: 헤어진 이유가 지금 달라졌는지, 상대가 연락을 원하는지. 원하지 않으면 멈추는 것도 답입니다.','(먼저 스스로) 「그때 헤어진 이유가 지금은 달라졌나?」']};
+  if(situ&&SITU[situ]){ var st2=SITU[situ]; items.push({id:'q-situ',title:st2[0],src:'처지 선택',judge:situ,paras:[st2[1],'오늘 나눌 한마디: '+st2[2]]}); }
+  var ORD=mode==='marry'?['q-sum','q-situ','q-fight','q-2027','q-home','q-fill','q-lead','q-luck','q-money','q-years','q-phase','q-keep','q-tti']:['q-sum','q-situ','q-fight','q-2027','q-draw','q-pace','q-way','q-clash','q-years','q-tti'];
   items.sort(function(x,y){ return ORD.indexOf(x.id)-ORD.indexOf(y.id); });
   return {head:head,items:items,score:{total:total,band:band,parts:parts},roles:roles,pair:[side(a,inA,'나'),side(b,inB,'상대')]}; }
-var BANDS={love:[78,68,59],marry:[74,65,57]};   // 2026-11-03 무작위 800쌍 분포: 상위 15%·50%·하위 15% 경계
+var BANDS={love:[80,71,60],marry:[76,67,58]};   // 2026-11-23 띠를 점수에서 뺀 뒤 무작위 600쌍 분포: 상위 15%·50%·하위 15% 경계
 return {build:build};
 })();
 
@@ -9173,7 +9223,7 @@ function body(it,onlyYear){
   if(it.card) r+=cardH(it.card);
   if(it.ex&&it.ex.length) r+='<div class="ex"><span class="lab">예를 들면</span>'+it.ex.map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'</div>';
   if(it.read) r+=readBlk(it.read,it.id==='daeun'?['결론','왜','지금의 힘','할 일']:null);
-  if(!it.glyphs) (it.paras||[]).forEach(function(p){ r+='<p>'+esc(p)+'</p>'; });
+  if(!it.glyphs) (it.paras||[]).forEach(function(p){ r+='<p>'+mdl(p)+'</p>'; });
   if(it.glyphs) r+=it.glyphs.map(function(s){ return '<div class="seat"><div class="k"><span class="han e'+EI[s.char]+'">'+s.char+'</span>'+esc(PRO?s.g:(SEATN[s.g]||s.g))+(s.good?'<br><b style="color:var(--acc)">살림</b>':(s.bad?'<br><b style="color:var(--warn)">쏠림</b>':''))+'</div><div class="gp">'+(s.parts?s.parts.map(function(q){return '<p><b>'+esc(q[0])+'</b> '+esc(q[1])+'</p>';}).join(''):esc(s.text))+'</div></div>'; }).join('')+(it.paras&&it.paras.length?'<p style="margin-top:10px"><span class="lab">글자 사이</span></p>'+it.paras.map(function(p){return '<p>'+esc(p)+'</p>';}).join(''):'');
   if(it.seats) r+=it.seats.map(function(s){ return '<div class="seat"><div class="k"><span class="han e'+EI[s.char]+'">'+s.char+'</span>'+esc(s.kin)+'</div><div>'+esc(s.text)+'</div></div>'; }).join('')+(it.extra?'<p style="margin-top:8px"><span class="lab">덧붙여</span>'+esc(it.extra)+'</p>':'');
   if(it.years){ var ys=onlyYear!=null?[it.years[onlyYear]]:it.years;
@@ -9348,7 +9398,7 @@ function draw(){
  if(VIEW==='check')bindCheck();
  var back=document.getElementById('returnchapter');if(back)back.onclick=function(){VIEW=RETURNVIEW;renderMenus();draw();document.getElementById('chapter-'+RETURNCH).scrollIntoView();};
 }
-var MATCH={inp:null,mode:'love',err:'',form:{y:'',m:'',d:'',hh:'',mi:'',g:'',cal:'s',tu:false}};
+var MATCH={inp:null,mode:'love',err:'',form:{y:'',m:'',d:'',hh:'',mi:'',g:'',cal:'s',tu:false,st:''}};
 function matchView(){ var f=MATCH.form, g=f.g||(LAST&&LAST.gender==='f'?'m':'f');
   var h='<h1>궁합</h1><p>상대의 생년월일을 넣고 연애 궁합이나 결혼 궁합을 고르세요. 상대 정보는 이 화면 안에서만 계산하고 어디에도 보내지 않습니다.</p><form id="pf" class="pform">'+
    '<label>년<input name="y" type="number" min="1900" max="2100" inputmode="numeric" value="'+esc(f.y)+'" required></label><label>월<input name="m" type="number" min="1" max="12" inputmode="numeric" value="'+esc(f.m)+'" required></label><label>일<input name="d" type="number" min="1" max="31" inputmode="numeric" value="'+esc(f.d)+'" required></label>'+
@@ -9356,8 +9406,9 @@ function matchView(){ var f=MATCH.form, g=f.g||(LAST&&LAST.gender==='f'?'m':'f')
    '<label>성별<select name="g"><option value="f"'+(g==='f'?' selected':'')+'>여</option><option value="m"'+(g==='m'?' selected':'')+'>남</option></select></label>'+
    '<label>달력<select name="cal"><option value="s"'+(f.cal==='s'?' selected':'')+'>양력</option><option value="l"'+(f.cal==='l'?' selected':'')+'>음력</option><option value="ll"'+(f.cal==='ll'?' selected':'')+'>윤달</option></select></label>'+
    '<label class="chk"><input type="checkbox" name="tu"'+(f.tu?' checked':'')+'>시 모름</label>'+
+   '<label>두 사람 사이<select name="st">'+[['','고르지 않음'],['some','썸'],['dating','연애 중'],['prep','결혼 준비'],['married','부부'],['reunion','재회 고민']].map(function(o){ return '<option value="'+o[0]+'"'+(f.st===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></label>'+
    '<div class="pbtns"><button type="submit" data-mode="love" aria-pressed="'+(!!MATCH.inp&&MATCH.mode==='love')+'">연애 궁합 보기</button><button type="submit" data-mode="marry" aria-pressed="'+(!!MATCH.inp&&MATCH.mode==='marry')+'">결혼 궁합 보기</button></div></form>'+(MATCH.err?'<p class="bad">'+esc(MATCH.err)+'</p>':'');
-  if(MATCH.inp){ try{ var R=PQ.build(LAST,MATCH.inp,MATCH.mode); h+='<h2 class="part">'+(MATCH.mode==='marry'?'결혼 궁합':'연애 궁합')+'</h2>'+qCard(R)+R.items.map(function(it){ return '<article class="chapter"><h2>'+esc(it.title)+'</h2>'+body(it)+'</article>'; }).join('')+'<p class="note">궁합은 두 사람이 어디서 잘 맞고 어디서 맞춰 가야 하는지를 보는 것입니다. 만나라·헤어져라를 정하지 않습니다.</p>'; }catch(e){ h+='<p class="bad">궁합을 계산하지 못했습니다: '+esc(e.message||e)+'</p>'; } }
+  if(MATCH.inp){ try{ var R=PQ.build(LAST,MATCH.inp,MATCH.mode,MATCH.form.st||null); if(STORE==='yok'&&typeof PASTY!=='undefined'&&PASTY.ban){ R.items.forEach(function(it){ if(it.read) ['lead','why','todo'].forEach(function(k){ if(it.read[k]) it.read[k]=PASTY.ban(it.read[k]); }); if(it.paras) it.paras=it.paras.map(PASTY.ban); }); R.score.parts.forEach(function(x){ if(x.tip) x.tip=PASTY.ban(x.tip); }); } h+='<h2 class="part">'+(MATCH.mode==='marry'?'결혼 궁합':'연애 궁합')+'</h2>'+qCard(R)+R.items.map(function(it){ return '<article class="chapter"><h2>'+esc(it.title)+'</h2>'+body(it)+'</article>'; }).join('')+'<p class="note">궁합은 두 사람이 어디서 잘 맞고 어디서 맞춰 가야 하는지를 보는 것입니다. 만나라·헤어져라를 정하지 않습니다.</p>'; }catch(e){ h+='<p class="bad">궁합을 계산하지 못했습니다: '+esc(e.message||e)+'</p>'; } }
   return h; }
 function qTips(P){ var t=P.filter(function(x){return x.tip;}).sort(function(a,b){return a.got/a.max-b.got/b.max;}).slice(0,3);
   return '<div class="qtips"><h3>점수를 올리려면 — 두 사람이 할 일</h3>'+(t.length?t.map(function(x){ return '<p><b>'+esc(x.name)+' '+x.got+'/'+x.max+'점</b> '+esc(x.tip)+'</p>'; }).join(''):'<p>모든 항목이 고르게 높습니다. 지금처럼 서로 다른 점을 존중하면 됩니다.</p>')+'</div>'; }
@@ -9371,7 +9422,7 @@ function qCard(R){ var S=R.score;
 function bindMatch(){ var P=document.getElementById('pf'); if(!P) return; var mode='love';
   P.tu.onchange=function(){ P.hh.disabled=P.mi.disabled=P.tu.checked; };
   P.querySelectorAll('[data-mode]').forEach(function(b){ b.onclick=function(){ mode=b.dataset.mode; }; });
-  P.onsubmit=function(e){ e.preventDefault(); var f={y:P.y.value,m:P.m.value,d:P.d.value,hh:P.hh.value,mi:P.mi.value,g:P.g.value,cal:P.cal.value,tu:P.tu.checked}; MATCH.form=f; MATCH.err=''; MATCH.mode=mode;
+  P.onsubmit=function(e){ e.preventDefault(); var f={y:P.y.value,m:P.m.value,d:P.d.value,hh:P.hh.value,mi:P.mi.value,g:P.g.value,cal:P.cal.value,tu:P.tu.checked,st:P.st?P.st.value:''}; MATCH.form=f; MATCH.err=''; MATCH.mode=mode;
     try{ var y=+f.y,m=+f.m,d=+f.d,hh=f.tu?0:+(f.hh||0),mi=f.tu?0:+(f.mi||0);
       if(!Number.isInteger(y)||y<1900||y>2100||!Number.isInteger(m)||m<1||m>12||!Number.isInteger(d)||d<1||d>31) throw new Error('상대의 년·월·일을 확인해 주세요.');
       if(!f.tu&&f.hh==='') throw new Error('상대가 태어난 시를 넣어 주세요. 모르면 「시 모름」을 누르세요.');
