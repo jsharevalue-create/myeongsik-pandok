@@ -5219,7 +5219,7 @@ function build(c,job){
     Object.keys(T.dom).forEach(function(k){ add(T.dom[k],k); });
     var jk=JOBMAP[job], JB=JOB27[me]||JOB27['_']; if(jk&&JB[jk]) add(JB[jk],'하는 일('+JOBLAB[jk]+')');
     if(C) C.forks.forEach(function(f){ if(f[0](x)) add(f[1],'팔자에 따라 갈리는 것'); });
-    c.c1.glyphs.filter(function(g){ return g.layer==='간'&&g.ten&&g.ten!=='나'&&STEM27[g.char]&&AREA[g.ten]; }).slice(0,3).forEach(function(g){
+    (function(){ var seen={}; return c.c1.glyphs.filter(function(g){ var k=g.char+g.ten; if(seen[k]) return false; seen[k]=1; return g.layer==='간'&&g.ten&&g.ten!=='나'&&STEM27[g.char]&&AREA[g.ten]; }); })().slice(0,3).forEach(function(g){
       var A=AREA[g.ten], S=STEM27[g.char], N=({'甲':'큰 나무','乙':'풀꽃','丙':'햇빛','丁':'등불','戊':'큰 산','己':'논밭 흙','庚':'무쇠','辛':'보석','壬':'큰 물','癸':'빗물'})[g.char];
       add(['팔자에 있는 '+N+' 기운은 니한테 「'+A[0]+'」 쪽이다. 올해 이 기운에 「'+S+'」이 걸린다. 그러니 올해 '+A[0]+' 쪽에서 그런 일이 생긴다.',
            '팔자에 있는 '+N+' 기운은 본인에게 「'+A[1]+'」 쪽이에요. 올해 이 기운에는 「'+S+'」이 걸립니다. 그래서 올해는 '+A[1]+' 쪽에서 그런 일이 생겨요.',
